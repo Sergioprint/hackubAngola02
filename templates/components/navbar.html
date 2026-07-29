@@ -1,0 +1,14 @@
+{% load static %}
+   
+<div>
+        <img class='logo' src="{% static 'img/hackhub.png' %}" alt="">
+    </div>
+    <nav class="nav">
+        <ul class=" nav_list">
+            <li><a href="#">🏠 Início</a></li>
+            <li><a href="#">Networking</a></li>
+            <li><a href="#">Projectos</a></li>
+            <li><a href="#">🔔 Notificação</a></li> 
+        </ul>
+        <img src="{{ post.imagem.url }}" alt="{{ post.titulo }}">
+    </nav>

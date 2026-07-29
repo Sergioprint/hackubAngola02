@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="layout">
+
+    <main class='feed'>
+        {% include "components/create_post_box.html" %}
+
+        {% for post in posts %}
+
+            {% include "components/post_card.html" %}
+
+            {% empty%}
+            <p>Nenhum post encontrado.</p>
+        {% endfor %}
+    </main>
+   
+</div>
+{% endblock %}

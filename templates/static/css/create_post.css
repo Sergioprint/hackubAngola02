@@ -1,0 +1,76 @@
+.avatar{
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.create-post{
+    position: sticky;
+    background:#1d1f27;
+    top: 99px;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    width: 670px;
+    gap: 15px;
+    align-items: center;
+    justify-content:space-evenly;
+    box-shadow:0, 2px, 8px rgba(0,0,0,.08); 
+}
+
+.create-post input{
+    display: flex;
+    border: 1px solid #ddd;
+    width: 350px;
+    border-radius: 30px;
+    padding: 14px 18px;
+    padding-left: 10px;
+    cursor:text;
+}
+.button{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.create-post input[type="submit"]{
+    display: flex;
+    border: 1px solid #ddd;
+    font-weight: bold;
+    width:90px;
+    border-radius: 20px;
+    cursor:pointer;
+}
+
+.nav_speed{
+    position: sticky;
+    top: 195px;
+    background:#1d1f27;
+    display: flex;
+    
+    border-radius:10px;
+    width: 670px;
+    margin-bottom:25px;
+    overflow:hidden;
+    justify-content: space-between;
+    box-shadow:0 5px 18px rgba(0,0,0,.25);
+    align-items: center;
+
+    li{
+        list-style: none;
+        padding: 0.2rem;
+        margin: 0.7rem;
+    }
+    a{
+        text-decoration: none;
+        color: #fff;
+    }
+}
+.speed-item{
+    display: flex;
+    padding:0.3rem;
+    margin-left: 0.3rem;
+}
+.speed-filter{
+    margin-right: 1.5rem;
+}
