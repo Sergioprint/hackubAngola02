@@ -1,5 +1,5 @@
 .layout{
-    max-width: 1900px;
+    max-width: 1800px;
     margin:20px auto;
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -175,4 +175,14 @@ background:#2a2d39;
 .like-btn.liked{
     color:#0a66c2;
     font-weight:bold
+}
+
+@media(max-width:1100px){
+    .layout{
+        grid-template-columns: 1fr;
+    }
+    .left-sidebar,
+    .right-sidebar{
+        display: none;
+    }
 }
