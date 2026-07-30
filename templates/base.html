@@ -7,43 +7,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HackHubAngtech</title>
 
-    <link rel="stylesheet" href="{% static 'css/base_style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/nav.css' %}"> 
-   <link rel="stylesheet" href="{% static 'css/create_post.css' %}"> 
+    <link rel="stylesheet" href="{% static 'css/base_1.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/create_post.css' %}">
     <link rel="stylesheet" href="{% static 'css/feed.css' %}">
-    <link rel="stylesheet" href="{% static 'css/sideba.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sideba_.css' %}">
 </head>
 
 <body>
-<header class="cabecalho">
-    {% include 'components/navbar.html' %}
-</header>
+    <section class="content">
+        <header class="cabecalho">
+            {% include 'components/navbar.html' %}
+        </header>
 
-    <main class="layout">
+        <main class="layout">
 
-        <aside class="left-sidebar">
-            {% include 'components/left_sidebar.html' %}
-        </aside>
+            <aside class="left-sidebar">
+                {% include 'components/left_sidebar.html' %}
+            </aside>
 
-        <section class="feed-content">
-            {% block content %}
-            {% endblock %}
-        </section>
+            <section class="feed-content">
+                {% block content %}
+                {% endblock %}
+            </section>
 
-        <aside class="right-sidebar">
-            {% include 'components/right_sidebar.html' %}
-        </aside>
+            <aside class="right-sidebar">
+                {% include 'components/right_sidebar.html' %}
+            </aside>
 
-    </main>
-    <script src="{% static 'js/feed01.js' %}"></script>
-    <footer class="rodape">
-        <p>&copy; 2026 HackHubAngola. Todos os direitos reservados</p>
-        <ul>
-            <li><a href="#">Sobre</a></li>
-            <li><a href="#">Termos</a></li>
-            <li><a href="#">Privacidade</a></li>
-            <li><a href="#">Contacto</a></li>
-        </ul>
-    </footer>
+        </main>
+        <script src="{% static 'js/feed01.js' %}"></script>
+        <footer class="rodape">
+            <p>&copy; 2026 HackHubAngola. Todos os direitos reservados</p>
+            <ul>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Termos</a></li>
+                <li><a href="#">Privacidade</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </footer>
+
+    </section>
 </body>
 </html>
