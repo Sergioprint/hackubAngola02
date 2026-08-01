@@ -1,14 +1,70 @@
 {% load static %}
-   
-<div>
-        <img class='logo' src="{% static 'img/hackhub.png' %}" alt="">
+
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <a href="#">
+            <img src="{% static 'img/hackhub.png' %}" class="logo" alt="HackHubAngola" >
+        </a>
+
+        <div class="search-box">
+
+            <span>🔍</span>
+            <input
+                type="text"
+                placeholder="Pesquisar pessoas, projetos, empresas...">
+        </div>
+
     </div>
-    <nav class="nav">
-        <ul class=" nav_list">
-            <li><a href="#">🏠 Início</a></li>
-            <li><a href="#">Networking</a></li>
-            <li><a href="#">Projectos</a></li>
-            <li><a href="#">🔔 Notificação</a></li> 
-        </ul>
-        <img src="{{ post.imagem.url }}" alt="{{ post.titulo }}">
-    </nav>
+
+    <ul class="nav-center">
+
+        <li>
+            <a href="#">
+                🏠
+                <span>Início</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                👥
+                <span>Networking</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                💻
+                <span>Projetos</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                💬
+                <span>Mensagens</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                🔔
+               <span>Notificações</span> 
+            </a>
+        </li>
+    </ul>
+
+
+    <div class="nav-right">
+
+        {% if request.user.profile.foto %}
+        
+            <img {% url "profile" %} src="{{ request.user.profile.foto.url }}" class="nav-avatar">
+        {% else %}
+            <img src="{% static 'img/avatar.png' %}" class="nav-avatar">
+        {% endif %}
+
+    </div>
+
+</nav>

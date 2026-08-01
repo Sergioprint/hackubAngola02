@@ -40,8 +40,11 @@
     <div class="post-content">
 
         <div class="post-type">
-            {% if post.tipo == 'hackathon' or post.tipo == 'concurso' %}
-                🏆 Concurso
+            {% if post.tipo == 'hackathon' %}
+                🏆 Hackathon
+                
+            {% elif post.tipo == 'job' %}
+                💼 Vaga
 
             {% elif post.tipo == 'project' %}
                 💻 Projecto
@@ -57,11 +60,11 @@
 
         <h3>{{ post.titulo }}</h3>
 
-        <p>{{ post.descricao }}</p>
+        <p>{{ post.descricao|truncatechars:123 }}</p>
 
 
 
-        <!-- Imagem -->
+        <!-- =========== Imagem ===========-->
         {% if post.imagem %}
 
         <img class="post-image" src="{{ post.imagem.url }}" alt="{{ post.titulo }}">

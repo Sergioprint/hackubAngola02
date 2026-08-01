@@ -1,0 +1,74 @@
+<div class="profile-header">
+
+    <div class="profile-banner">
+
+        {% if profile.banner %}
+        <img src="{{ profile.banner.url }}" alt="Banner">
+        {% else %}
+        <img src="{% static 'img/default-banner.jpg' %}" alt="Banner">
+        {% endif %}
+
+    </div>
+
+    <div class="profile-content">
+
+        <div class="profile-left">
+
+            {% if profile.foto %}
+            <img src="{{ profile.foto.url }}" class="profile-avatar">
+            {% else %}
+            <img src="{% static 'img/avatar.png' %}" class="profile-avatar">
+            {% endif %}
+
+            <div class="profile-info">
+
+                <h2>{{ profile.user.get_full_name|default:profile.user.username }}</h2>
+
+                <h4>{{ profile.headline }}</h4>
+
+                <p>
+
+                    📍 {{ profile.cidade }}, {{ profile.pais }}
+
+                </p>
+
+                <p>
+                    💼 {{ profile.cargo }}
+
+                    {% if profile.empresa %}
+
+                    • {{ profile.empresa }}
+
+                    {% endif %}
+
+                </p>
+
+                <p>
+                    🎓 {{ profile.universidade }}
+                </p>
+
+                <div class="profile-badges">
+
+                    <span class="badge-level">
+
+                        🚀 {{ profile.get_nivel_display }}
+
+                    </span>
+
+                    {% if profile.disponivel %}
+
+                    <span class="badge-open"> 🟢 Disponível para oportunidades</span>
+
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+
+            <button class="btn-follow"> + Seguir</button>
+            <button class="btn-message"> Mensagem </button>
+
+        </div>
+    </div>
+</div>

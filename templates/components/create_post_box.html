@@ -1,22 +1,26 @@
+{% load static %}
+
 <div class="create-post">
 
-    <img src="{{ request.user.profile.foto.url }}" class="avatar">
-    <div class="button">
-        <input type="text" placeholder="Partilha uma oportunidade ou projecto...">
-        <input type="submit" placeholder="Postar">
+    <div class="create-top">
+
+        {% if request.user.profile.foto %}
+            <img src="{{ request.user.profile.foto.url }}">
+        {% else %}
+            <img src="{% static 'img/avatar.png' %}">
+        {% endif %}
+
+        <input type="text"  placeholder="No que estás a trabalhar hoje?" >
+
     </div>
 
+    <div class="create-actions">
 
-</div>
+        <button>📷 Foto</button>
+        <button>💻 Projeto</button>
+        <button>🏆 Hackathon</button>
+        <button>📅 Evento</button>
 
-<div class="nav_speed">
-    <div class="speed-item">
-        <li><a href="#">Para voçê</a></li>
-        <li><a href="#">Mais recentes</a></li>
-        <li><a href="#">Seguido</a></li>
-        <li><a href="#">Popular</a></li>
     </div>
-    <div class="speed-filter">
-        <li><a href="#">Filtrar</a></li>
-    </div>
+
 </div>

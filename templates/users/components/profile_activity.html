@@ -1,0 +1,17 @@
+<section class="profile-card">
+
+    <h3>Atividade Recente</h3>
+
+    {% for skill in profile.skills.all %}
+        <div class="activity">
+            <strong>{{post.titulo}}</strong>
+
+            <small>{{post.created_at|timesice}}atrás</small>
+
+        </div>
+
+    {% empty%}
+
+    <p>Sem actividade.</p>
+    {% endfor%}
+</section>

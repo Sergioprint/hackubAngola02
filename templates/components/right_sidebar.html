@@ -1,19 +1,137 @@
-<aside class="right-sidebar">
-    <div class="card">
-        <h3>Em destaque</h3>
-        <p>Em breve...</p>
-    </div>
-    
-    <div class="card">
-        <h3>Tendências</h3>
-        <ul>
-            <li>#Python</li>
-            <li>#Django</li>
-            <li>#Hackathon</li>
-            <li>#IA</li>
-            <li>#CyberSecurity</li>
+{% load static %}
 
-        </ul>
+<aside class="right-sidebar">
+
+    <!-- Em destaque -->
+    <div class="card">
+
+        <div class="card-header">
+            <h3>🔥 Em Destaque</h3>
+            <a href="#">Ver todos</a>
+        </div>
+
+        <div class="highlight-item">
+            <h4>Hackathon Unitel</h4>
+            <span>Inscrições até 30 Julho</span>
+        </div>
+
+        <div class="highlight-item">
+            <h4>Google AI Challenge</h4>
+            <span>Prémio: 10.000 USD</span>
+        </div>
+
+        <div class="highlight-item">
+            <h4>DevFest Luanda</h4>
+            <span>Evento Presencial</span>
+        </div>
+
     </div>
-    
+
+    <!-- Tecnologias -->
+    <div class="card">
+
+        <h3>📈 Tecnologias em Alta</h3>
+
+        <div class="tech-item">
+
+            <span>Python</span>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:95%"></div>
+            </div>
+
+        </div>
+
+        <div class="tech-item">
+
+            <span>Django</span>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:90%"></div>
+            </div>
+
+        </div>
+
+        <div class="tech-item">
+
+            <span>Flutter</span>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:75%"></div>
+            </div>
+
+        </div>
+
+        <div class="tech-item">
+
+            <span>CyberSecurity</span>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:80%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pessoas -->
+    <div class="card">
+
+        <div class="card-header">
+            <h3>👥 Pessoas para seguir</h3>
+        </div>
+
+        <div class="person">
+
+            <img src="{% static 'img/avatar.png' %}">
+
+            <div>
+
+                <strong>Carlos Manuel</strong>
+
+                <small>Backend Developer</small>
+
+            </div>
+
+            <button>Seguir</button>
+
+        </div>
+
+        <div class="person">
+
+            <img src="{% static 'img/avatar.png' %}">
+
+            <div>
+
+                <strong>Maria Pedro</strong>
+
+                <small>UI/UX Designer</small>
+
+            </div>
+
+            <button>Seguir</button>
+
+        </div>
+
+    </div>
+
+    <!-- Publicar -->
+    <div class="card publish-card">
+
+        <img src="{% static 'img/project.png' %}" class="publish-image">
+
+        <h3>🚀 Tens um projeto?</h3>
+
+        <p>
+            Partilha o teu trabalho com a comunidade.
+        </p>
+
+        <button>
+
+            Publicar Projeto
+
+        </button>
+
+    </div>
+
 </aside>

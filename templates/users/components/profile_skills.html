@@ -1,0 +1,16 @@
+<section class="profile-card">
+
+    <h3>Competências</h3>
+
+    <div class="skills">
+        {% for skill in profile.skills.all %}
+
+            <span class="skill"> {{skill.nome}}</span>
+
+        {% empty%}
+
+        <p>Nenhuma competência adicionada</p>
+        {% endfor%}
+    </div>
+
+</section>

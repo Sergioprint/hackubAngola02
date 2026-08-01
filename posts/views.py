@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_list_or_404
-
+from .models import Post
 from .services import PostService
 from users.models import Profile
 
@@ -7,10 +7,9 @@ from users.models import Profile
 def home(request):
     posts=PostService.get_feed()
     
-
- 
     return render(request,'feed/home.html',{"posts":posts})
-'''
+
+
 def post_detail_view(request,post_id):
     post=get_list_or_404(
         Post.objects.select_related('organizacao','source'),
@@ -20,4 +19,4 @@ def post_detail_view(request,post_id):
         'post':post
     }
     return render(request,'post_detail.html',context)
-'''
+

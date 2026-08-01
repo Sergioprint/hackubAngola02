@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="profile">
+    {% include "users/components/profile_header.html" %}
+
+    {% include "users/components/profile_about.html" %}
+
+    {% include "users/components/profile_skills.html" %}
+    {% include "users/components/profile_projects.html" %}    
+    {% include "users/components/profile_activity.html" %}
+</div>
+{% endblock  %}

@@ -1,0 +1,21 @@
+<section class="profile-card">
+
+    <h3>Projectos</h3>
+
+    {% for project in projects %}
+        <div class="project-item">
+            <img src="{project.capa.url}">
+            <div>
+
+                <h4>{{project.titulo}}</h4>
+                <p>{{project.descricao|truncatechars:120}}</p>
+
+                <a href="{{project.github}}">Github</a>
+
+            </div>
+        </div>
+    {% empty%}
+
+        <p>Nenhuma competência adicionada</p>
+    {% endfor%}
+</section>

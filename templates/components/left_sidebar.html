@@ -1,39 +1,105 @@
-<aside class="left-sidebar">
+{% load static %}
 
-    <div class="profile-card">
-        <div class="profile-name">
+<div class="profile-card">
+
+    <div class="profile-info">
+        <div>
+            {% if request.user.profile.foto %}
             <img src="{{ request.user.profile.foto.url }}" class="avatar-large">
+            {% else %}
 
-            <h3>{{ request.user.username }}</h3>
-
+            <img src="{% static 'img/avatar.png' %}" class="avatar-large">
+            {% endif %}
         </div>
 
-        <p>{{ request.user.profile.bio }}</p>
+        <div>
+            <h3>
+                {{ request.user.first_name }}
+                {{ request.user.last_name }}
+            </h3>
+        </div>
 
     </div>
 
-    <div class="menu">
+    <div class="profile-stats">
+        <p class="headline">
 
-        <a href="">🏠 Feed</a>
+            {% if request.user.profile.headline %}
 
-        <a href="">💻 Projetos</a>
-        <a href="">🏆 Hackathons</a>
-        <a href="">💼 Estágio</a>
-        <a href="">💼 Emprego</a>
-        <a href="">💼 Eventos</a>
-        <a href="">⭐Favoritos</a>
-        <a href="">🏢 Organizações</a>
-        <a href="">⚙ Perfil</a>
-        
-        <hr>
+            {{ request.user.profile.headline }}
 
-        <div class="interesses">
-            <h4>Interesses</h4>
+            {% else %}
 
-            <span>Python</span>
-            <span>React Native</span>
-            <span>Django</span>
-        </div>
+            Full Stack Developer
+
+            {% endif %}
+        </p>
+
     </div>
 
-</aside>
+</div>
+
+
+<div class="menu">
+
+    <a href="">💻 Projetos</a>
+    <a href="">🏆 Hackathons</a>
+
+    <a href="">💼 Estágio</a>
+    <a href="">💼 Emprego</a>
+
+    <a href="#">📅 Eventos</a>
+    <a href="">⭐Favoritos</a>
+
+    <a href="">🏢 Organizações</a>
+    <a href="">🚀 Bootcamp</a>
+
+</div>
+
+
+<div class="card skill-card">
+
+    <h3>Tecnologias</h3>
+
+    <div class="skill">
+
+        <span>Python</span>
+
+        <div class="progress">
+
+            <div class="bar" style="width:95%"></div>
+
+        </div>
+
+    </div>
+
+    <div class="skill">
+
+        <span>Django</span>
+
+        <div class="progress">
+
+            <div class="bar" style="width:88%"></div>
+
+        </div>
+
+    </div>
+
+    <div class="skill">
+
+        <span>Flutter</span>
+
+        <div class="progress">
+
+            <div class="bar" style="width:70%"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--
+<a href="">🏠 Feed</a>
+      
+-->
