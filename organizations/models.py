@@ -1,7 +1,8 @@
 from django.db import models
-
+from django.conf import settings
 # Create your models here.
 class Organizacao(models.Model):
+    user=models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='organizacao')
     nome=models.CharField(max_length=255)
     logo=models.ImageField(upload_to='orgs/')
 

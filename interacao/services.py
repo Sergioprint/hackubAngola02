@@ -1,15 +1,8 @@
 from .models import Like
-
+from notificacao.services import create_notificacao
 
 def InteractionService(user, post):
-
-    like, created = Like.objects.get_or_create(
-        user=user,
-        post=post
-    )
-
-    if created:
-        return True
-
-    like.delete()
-    return False
+    pass
+   
+    
+   

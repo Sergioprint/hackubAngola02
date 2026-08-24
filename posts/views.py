@@ -18,5 +18,5 @@ def post_detail_view(request,post_id):
     context={
         'post':post
     }
-    return render(request,'post_detail.html',context)
+    return render(request,'components/feed/post_detail.html',context)
 

@@ -3,4 +3,6 @@ from . import views
 
 urlpatterns = [
     path("like/<int:post_id>/",views.like_post,name="like_post"),
+    path('comentario/<int:post_id>/',views.comentario, name='comentario_post')
 ]
+ 

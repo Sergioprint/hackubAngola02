@@ -1,0 +1,13 @@
+<div class="comentario">
+    <img src="{{comentario.user.profile.foto.url}}" class="comentario-foto">
+
+    <div class="comentario-body">
+        <strong>
+            {{comentario.user.username}}
+        </strong>
+        <p>
+            {{comentario.texto}}
+        </p>
+        <small> {{comentario.created_at|timesince}} atrás </small>
+    </div>
+</div>

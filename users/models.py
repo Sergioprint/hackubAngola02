@@ -1,6 +1,10 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
+from django.conf import settings
 from django.contrib.auth.models import User
 
+class User(AbstractUser):
+    pass
 class Skill(models.Model):
     nome=models.CharField(max_length=100, unique=True)
    
@@ -13,7 +17,25 @@ class Interest(models.Model):
     def __str__(self):
        return self.nome
    
+class Project(models.Model):
 
+    user = models.ForeignKey( settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="projects")
+
+    titulo = models.CharField( max_length=200 )
+    descricao = models.TextField()
+
+    imagem = models.ImageField(upload_to="projects/", blank=True, null=True)
+    tecnologias = models.CharField( max_length=500, blank=True)
+
+    github = models.URLField(blank=True,null=True )
+    website = models.URLField( blank=True, null=True )
+
+    created_at = models.DateTimeField( auto_now_add=True )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+
+        return self.titulo
 
 class Profile( models.Model):
     NIVEL_CHOICES={
@@ -22,7 +44,7 @@ class Profile( models.Model):
         ('senior','Senior'),
         ('tech_leader','Tech Leader'),
     }
-    user=models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    user=models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile')
 
     foto=models.ImageField(
         upload_to="profiles/",
@@ -35,18 +57,17 @@ class Profile( models.Model):
     headline=models.CharField(max_length=150,blank=True)
     cidade=models.CharField(max_length=100,blank=True)
 
-#=========organizações ========#
+#========= organizações ========#
     empresa=models.CharField(max_length=150, blank=True)
     universidade=models.CharField(max_length=150, blank=True)
 
-#=========carreira ========#
-    nivel=models.CharField(max_length=50, default='Junior')
+#========= carreira ========#
     cargo=models.CharField(max_length=150, blank=True)
 
     anos_experiencia=models.PositiveIntegerField(default=0)
     seguidores=models.ManyToManyField(User, related_name='seguindo', blank=True)
   
-#=========redes sociais========#
+#========= redes sociais ========#
     github=models.URLField(blank=True)
     likedin=models.URLField(blank=True)
     website=models.URLField(blank=True)
@@ -54,11 +75,11 @@ class Profile( models.Model):
     telefone=models.CharField(max_length=30,blank=True)
     pais=models.CharField(max_length=80, default='Angola')
 
-#=========habilidades========#
+#========= habilidades ========#
     skills=models.ManyToManyField(Skill,blank=True)
     nivel=models.CharField(max_length=20, choices=NIVEL_CHOICES, default='junior')
 
-#=========interesse========#
+#========= interesse ========#
     interests=models.ManyToManyField(Interest,blank=True)
     disponivel=models.BooleanField(default=True)
 

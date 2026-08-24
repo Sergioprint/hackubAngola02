@@ -1,12 +1,15 @@
+{% load humanize %}
+
 <section class="profile-card">
 
     <h3>Atividade Recente</h3>
 
-    {% for skill in profile.skills.all %}
+    {% for post in posts %}
         <div class="activity">
+            
             <strong>{{post.titulo}}</strong>
 
-            <small>{{post.created_at|timesice}}atrás</small>
+            <small>{{post.created_at|timesince}} atrás</small>
 
         </div>
 

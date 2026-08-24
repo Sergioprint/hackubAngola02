@@ -1,15 +1,22 @@
 from django.shortcuts import render
-from .service import ProfileService
+from .service import ProfileService,DashboardService
+from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+
+
+def Dashboard(request):
+    context=DashboardService.get_dashboard(request.user)
+    return render(request,'users/dashboard.htm',context)
+
 
 def profile(request, username):
 
     profile=ProfileService.get_profile(username)
     context={
-        'profile':profile,
-        'projects':profile.user.projects.all(),
-        'posts':profile.user.posts.all()
+        'profile':profile
     }
-    return render(request, "user/profile.html",context)
+    return render(request, 'users/profile.html',context)
 
 @property
 def reputacao(self):
@@ -19,3 +26,12 @@ def reputacao(self):
     pontos+=self.total_seguidores*2
 
     return pontos
+
+def Project(request,username):
+    profile_user=get_object_or_404(User,username=username)
+    projects=profile_user.projects.all()
+
+    context={
+        'projects':projects
+    }
+    return render(request, 'users/project/project.html',context)

@@ -1,0 +1,158 @@
+{% load static %}
+
+<article class="post-card">
+
+    <!-- Cabeçalho -->
+    <header class="post-header">
+
+        <div class="post-author">
+
+            <img class="author-logo" src="{{ post.organizacao.logo.url }}" alt="{{ post.organizacao.nome }}">
+
+            <div>
+                <div class="author-name">
+                    {{ post.organizacao.nome }}
+
+                    {% if post.organizacao.verified %}
+                    <span class="verified">✔</span>
+                    {% endif %}
+                </div>
+                <small>
+                    {{ post.publicado_em|timesince }} atrás
+                </small>
+
+            </div>
+        </div>
+        <div>
+            <span class="category">
+                {{post.categoria}}
+            </span>
+
+            <button class="menu-btn">
+                ⋮
+            </button>
+        </div>
+
+
+    </header>
+
+    <!-- Conteúdo -->
+    <div class="post-content">
+
+        <div class="post-type">
+            {% if post.tipo == 'hackathon' %}
+            🏆 Hackathon
+
+            {% elif post.tipo == 'job' %}
+            💼 Vaga
+
+            {% elif post.tipo == 'project' %}
+            💻 Projecto
+
+            {% elif post.tipo == 'event' %}
+            📆 Evento
+
+            {% else %}
+            📢 Publicação
+            {% endif%}
+
+        </div>
+
+        <h3>{{ post.titulo }}</h3>
+
+        <p>{{ post.descricao|truncatechars:123 }}</p>
+
+
+
+        <!-- =========== Imagem ===========-->
+        {% if post.imagem %}
+
+        <img class="post-image" src="{{ post.imagem.url }}" alt="{{ post.titulo }}">
+
+        {% endif %}
+    </div>
+
+    <!-- IA -->
+
+    {% if post.ai_analysis %}
+
+    <div class="ai-summary">
+
+        <strong>🤖 Resumo IA</strong>
+
+        <p>
+            Categoria:
+            {{ post.ai_analysis.categoria}}
+        </p>
+
+        <p>
+            Relevância:
+            {{ post.ai_analysis.relevancia_score }}/100
+        </p>
+
+    </div>
+    {% endif %}
+    <!-- Estatísticas -->
+
+    <div class="post-stats">
+
+        <span>👍<span id="likes-count-{{post.id}}">{{ post.total_likes }}</span></span>
+
+        <span class="comentario-count">💬 {{ post.total_comentario}}</span>
+
+        <span>🔁 {{ post.total_partilha}}</span>
+
+        <span>⭐ {{ post.total_favorito}}</span>
+
+
+    </div>
+
+    <!-- Ações -->
+
+    <div class="post-actions">
+
+        <button class="action-btn like-btn" data-post-id="{{ post.id }}">
+            👍 Gosto
+        </button>
+
+        <button commandFor="meu-modal" command="toggle-modal" class="action-btn comentario-btn" data-post-id="{{post.id}}">
+            💬 
+            <span>Comentar</span>
+        </button>
+        
+        <div id="meu-modal" class="comentario_area" >
+            <div>
+                <div class="comentario_form">
+
+                    <textarea class="comentario-input" data-post-id="{{post.id}}"
+                        placeholder="escreva um comentario...">
+                    </textarea>
+                    <button class="comentario-btn" data-post-id="{{post.id}}">
+                        comentar
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <button>
+            🔄 Partilhar
+        </button>
+
+        <button>
+            ⭐ Favorito
+        </button>
+        <div class="comentario-list" id="comentario-{post.id}">
+            <div>
+                {% for comment in post.comments.all %}
+
+                {% include 'components/feed/comentario.html' %}
+
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+</article>

@@ -1,9 +1,12 @@
+{% load static %}
+
 <div class="profile-header">
 
     <div class="profile-banner">
 
         {% if profile.banner %}
         <img src="{{ profile.banner.url }}" alt="Banner">
+
         {% else %}
         <img src="{% static 'img/default-banner.jpg' %}" alt="Banner">
         {% endif %}
@@ -24,51 +27,73 @@
 
                 <h2>{{ profile.user.get_full_name|default:profile.user.username }}</h2>
 
-                <h4>{{ profile.headline }}</h4>
+                <div class="profile-job">
+                    <div class="profile-experience">
 
-                <p>
+                        <h4>{{ profile.headline }}</h4>
+                        <h5>{{profile.anos_experiencia}} anos</h5> |
 
-                    📍 {{ profile.cidade }}, {{ profile.pais }}
+                    </div>
+                    <div class="profile-badges">
 
-                </p>
+                        <span class="badge-level">
 
-                <p>
-                    💼 {{ profile.cargo }}
+                            🚀 {{ profile.get_nivel_display }}
 
-                    {% if profile.empresa %}
+                        </span>
 
-                    • {{ profile.empresa }}
+                        {% if profile.disponivel %}
 
-                    {% endif %}
+                        <span class="badge-open">
+                            🟢 Disponível para oportunidades</span>
 
-                </p>
+                        {% endif %}
+                    </div>
 
-                <p>
-                    🎓 {{ profile.universidade }}
-                </p>
-
-                <div class="profile-badges">
-
-                    <span class="badge-level">
-
-                        🚀 {{ profile.get_nivel_display }}
-
-                    </span>
-
-                    {% if profile.disponivel %}
-
-                    <span class="badge-open"> 🟢 Disponível para oportunidades</span>
-
-                    {% endif %}
                 </div>
+
+                <div class="profile-info-discrection">
+
+                    <p>
+                        📍 {{ profile.cidade }}, {{ profile.pais }}
+                    </p>
+
+                    <p>
+                        💼 {{ profile.cargo }}
+
+                        {% if profile.empresa %}
+
+                        • {{ profile.empresa }}
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+                        🎓 {{ profile.universidade }}
+                    </p>
+
+                </div>
+
+
             </div>
         </div>
 
         <div class="profile-actions">
-
-            <button class="btn-follow"> + Seguir</button>
-            <button class="btn-message"> Mensagem </button>
-
+            <div class="btn">
+                <button class="btn-follow"> + Seguir</button>
+                <button class="btn-message"> Mensagem </button>
+            
+            </div>
+        
+            <div class="profile-stats">
+                <div>
+                    <strong>
+                        {{user.profile.seguidores.count}}
+                    </strong>
+                    <span>Seguidores</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>

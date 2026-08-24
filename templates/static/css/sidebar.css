@@ -9,11 +9,11 @@
 .profile-card{
     display: block;
     background:#20232d;
-    border-radius:16px;
+    border-radius:10px;
 
     gap: 5px;
     overflow:hidden;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
     color:white;
 }
 
@@ -78,10 +78,10 @@
 .menu{
 
     background:#20232d;
-    border-radius:16px;
+    border-radius:10px;
 
     overflow:hidden;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
 }
 
 .menu a{
@@ -106,9 +106,9 @@
 .skill-card{
 
     background:#20232d;
-    border-radius:16px;
+    border-radius:10px;
 
-    color:white;
+    color:#ffffff;
     padding:20px;
 }
 
@@ -133,7 +133,9 @@
     background:#6C63FF;
     border-radius:20px;
 }
-/*=========right =============*/
+/*===================================================================
+========================= right ======================================
+=======================================================================*/
 
 .right-sidebar{
 
@@ -145,14 +147,11 @@
 .card{
 
     background:#20232d;
-
-    border-radius:16px;
-
+    border-radius:10px;
     padding:20px;
 
-    margin-bottom: 15px;
+    margin-bottom: 8px;
     color:white;
-
     box-shadow:0 8px 18px rgba(0,0,0,.18);
 }
 

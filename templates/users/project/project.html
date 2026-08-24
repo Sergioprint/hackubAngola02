@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="projects-page">
+
+    <div class="projects-header">
+
+        <div>
+
+            <h1>Projetos</h1>
+
+            <p>
+                Projetos desenvolvidos pela comunidade HackHubAngola.
+            </p>
+
+        </div>
+
+        {% if request.user == profile_user %}
+
+        <a href="#" class="new-project-btn">
+            + Novo projeto
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="projects-grid">
+
+        {% for project in projects %}
+
+        <article class="project-card">
+
+            {% if project.imagem %}
+
+            <img src="{{ project.imagem.url }}" class="project-image">
+
+            {% else %}
+
+            <div class="project-image project-placeholder">
+                💻
+            </div>
+
+            {% endif %}
+
+
+            <div class="project-body">
+
+                <h2>
+                    {{ project.titulo }}
+                </h2>
+
+                <p>
+                    {{ project.descricao|truncatewords:25 }}
+                </p>
+
+
+                {% if project.tecnologias %}
+
+                <div class="project-technologies">
+
+                    <span>
+                        {{ tecnologia }}
+                    </span>
+                    
+                </div>
+
+                {% endif %}
+
+
+                <div class="project-links">
+
+                    {% if project.github %}
+
+                    <a href="{{ project.github }}" target="_blank">
+                        GitHub
+                    </a>
+
+                    {% endif %}
+
+
+                    {% if project.website %}
+
+                    <a href="{{ project.website }}" target="_blank">
+                        Demo
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-projects">
+
+            <span>💻</span>
+
+            <h2>
+                Ainda não existem projetos.
+            </h2>
+
+            <p>
+                Começa por apresentar aquilo que estás a construir.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

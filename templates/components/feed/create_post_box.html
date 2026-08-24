@@ -1,0 +1,31 @@
+{% load static %}
+
+<div class="create-post">
+
+    <div class="create-top">
+
+        {% if request.user.profile.foto %}
+        <img src="{{ request.user.profile.foto.url }}">
+        {% else %}
+        <img src="{% static 'img/avatar.png' %}">
+        {% endif %}
+
+        <form action="#">
+            <input type="text" placeholder="No que estás a trabalhar hoje?">
+            <div class="btn-postar">
+                <input type="submit" value="Publicar">
+            </div>
+        </form>
+
+    </div>
+
+    <div class="create-actions">
+
+        <button> Publicar Artigo </button>
+        <button>💻 Publicar Projeto</button>
+        <button>🏆 Publicar Oportunidade</button>
+        <button> Publicação Rápida</button>
+
+    </div>
+
+</div>

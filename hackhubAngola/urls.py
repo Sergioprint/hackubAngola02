@@ -7,6 +7,7 @@ urlpatterns = [
     path('',include('posts.urls')),
     path('users/',include('users.urls')),
     path("interactions/", include("interacao.urls")),
+   
 ]
 if settings.DEBUG:
     urlpatterns+=static(settings.MEDIA_URL,

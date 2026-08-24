@@ -6,11 +6,11 @@
 <div>
 
     <main class='feed'>
-        {% include "components/create_post_box.html" %}
+        {% include "components/feed/create_post_box.html" %}
 
         {% for post in posts %}
 
-            {% include "components/post_card.html" %}
+            {% include "components/feed/post_card.html" %}
 
             {% empty%}
             <p>Nenhum post encontrado.</p>

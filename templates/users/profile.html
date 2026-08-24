@@ -1,6 +1,25 @@
-{% extends "base.html" %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="pt">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackHubAngtech</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nav_.css' %}">
+    
+
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        {% include 'components/layout/navbar.html' %}
+    </header>
+ <main class="layout">
 {% block content %}
 <div class="profile">
     {% include "users/components/profile_header.html" %}
@@ -12,3 +31,9 @@
     {% include "users/components/profile_activity.html" %}
 </div>
 {% endblock  %}
+
+    <script src="{% static 'js/feedjs.js' %}"></script>
+
+</body>
+
+</html>
