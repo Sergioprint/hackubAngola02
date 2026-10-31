@@ -1,19 +1,19 @@
 .left-sidebar{
 
     position:sticky;
-    top:75px;
+    top:85px;
     align-self:start;
    
 }
 
 .profile-card{
+
     display: block;
     background:#20232d;
-    border-radius:10px;
-
-    gap: 5px;
+    border-radius: 5px;
+    gap: 2px;
     overflow:hidden;
-    margin-bottom: 8px;
+    margin-bottom: 38px;
     color:white;
 }
 
@@ -26,8 +26,8 @@
 
 .avatar-large{
     
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
 
     border-radius:50%;
     margin-top:40px;
@@ -38,48 +38,16 @@
 
 .profile-info h3{
 
-    margin-top:15px;
-    font-size:20px;
-}
-
-.headline{
-
-    color:#BFC4D4;
-
-    font-size:14px;
-}
-
-.profile-stats{
-
-    display:flex;
-    align-items: start;
-    padding: 5px 18px 15px;
-    border-top:1px solid rgba(255,255,255,.08);
-}
-
-.profile-stats div{
-
-    text-align:center;
-}
-
-.profile-stats span{
-
-    display:block;
-    color:#9ea5b3;
-    font-size:13px;
-}
-
-.profile-stats strong{
-
-    color:white;
-    font-size:18px;
+    margin-top: 25px;
+    font-size: 15px;
+    padding-left: 10px;
 }
 
 .menu{
 
     background:#20232d;
     border-radius:10px;
-
+    
     overflow:hidden;
     margin-bottom: 8px;
 }
@@ -88,51 +56,20 @@
 
     display:block;
     align-items:center;
-
     gap:2px;
-    padding:15px 20px;
-    
+    padding: 10px 20px;
+
     color:white;
     text-decoration:none;
-
-    transition:.3s;
+    transition: 0.3s ease;
 }
 
 .menu a:hover{
-
-    background:#3c0149;
+    padding-left: 35px;
 }
 
-.skill-card{
 
-    background:#20232d;
-    border-radius:10px;
 
-    color:#ffffff;
-    padding:20px;
-}
-
-.skill{
-
-    margin-top:18px;
-}
-
-.progress{
-
-    height:8px;
-    background:#11131a;
-    border-radius:20px;
-
-    margin-top:8px;
-    overflow:hidden;
-}
-
-.bar{
-
-    height:100%;
-    background:#6C63FF;
-    border-radius:20px;
-}
 /*===================================================================
 ========================= right ======================================
 =======================================================================*/
@@ -140,46 +77,47 @@
 .right-sidebar{
 
     position:sticky;
-    top:75px;
+    top:85px;
     align-self:start;
 }
 
 .card{
 
     background:#20232d;
-    border-radius:10px;
-    padding:20px;
-
-    margin-bottom: 8px;
+    border-radius: 6px;
+    padding: 20px;
+    
+    margin-bottom: 38px;
     color:white;
     box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+    .skill{
+        margin: 10px;
+    }
 }
 
 .card-header{
 
     display:flex;
-
     justify-content:space-between;
 
     align-items:center;
-
     margin-bottom: 15px;
 }
 
 .card-header a{
 
     color:#6C63FF;
-
     text-decoration:none;
-
     font-size:13px;
 }
 
 .highlight-item{
 
     padding:12px 0;
-
     border-bottom:1px solid rgba(255,255,255,.08);
+    transition: 0.3s ease;
+    cursor: pointer;
 }
 
 .highlight-item:last-child{
@@ -190,17 +128,18 @@
 .highlight-item h4{
 
     font-size:15px;
-
     margin-bottom: 4px;
 }
 
 .highlight-item span{
 
     color:#b7bfce;
-
     font-size:13px;
 }
+.highlight-item:hover{
+    padding-left: 18px;
 
+}
 .tech-item{
 
     margin-bottom: 18px;

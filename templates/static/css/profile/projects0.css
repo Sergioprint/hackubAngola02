@@ -1,27 +1,20 @@
 .projects-page {
-
+    position: relative;
     max-width: 900px;
-
     margin: 20px auto;
-
     color: white;
+    top: 40px;
 }
 
 
 .projects-header {
-
+    width: 800px;
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     background: #20232d;
-
-    padding: 25px;
-
-    border-radius: 18px;
-
+    padding: 10px;
+    border-radius: 10px;
     margin-bottom: 20px;
 }
 
@@ -82,9 +75,7 @@
 .project-image {
 
     width: 100%;
-
     height: 180px;
-
     object-fit: cover;
 }
 
@@ -92,13 +83,10 @@
 .project-placeholder {
 
     display: flex;
-
     align-items: center;
 
     justify-content: center;
-
     background: #2b2e38;
-
     font-size: 50px;
 }
 
@@ -133,9 +121,7 @@
 .project-links {
 
     display: flex;
-
     gap: 10px;
-
     margin-top: 18px;
 }
 
@@ -153,13 +139,10 @@
 .empty-projects {
 
     grid-column: 1 / -1;
-
     text-align: center;
-
     background: #20232d;
 
     padding: 60px 20px;
-
     border-radius: 18px;
 }
 

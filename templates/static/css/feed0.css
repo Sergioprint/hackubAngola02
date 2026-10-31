@@ -5,14 +5,14 @@
 }
 
 .layout {
-
-    width: 90%;
-    max-width: 420px;
+    position: relative;
+    width: 100%;
+    max-width: 990px;
     margin: 15px 10px auto 10px;
     display: grid;
-    grid-template-columns: 260px 1fr 320px;
-    gap: 45px;
-   
+    left: 80px;
+    grid-template-columns: 250px 1fr 255px;
+    gap: 75px;
     align-items: start;
 }
 
@@ -22,9 +22,9 @@
 .feed {
     position: relative;
     display: flex;
-    top: 25px;
+    top: 33px;
     flex-direction: column;
-    gap: 8px;
+    gap: 15px;
 }
 
 /*===============================
@@ -33,15 +33,15 @@
 .post-card {
 
     background: #1d1f27;
-    border-radius: 10px;
-    width: 800px;
+    border-radius: 8px;
+    width: 705px;
     overflow: hidden;
     box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
 
 }
 
 small {
-    color: #fff;
+    color: #1d1d1d;
 }
 
 .post-header {
@@ -87,7 +87,7 @@ small {
 
 .post-content {
 
-    padding: 0 18px 18px;
+    padding: 0 16px 16px;
     color: white;
 
 }
@@ -97,7 +97,7 @@ small {
     background: #2a2347;
     color: #0a66c2;
     padding: 6px 12px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 13px;
     margin-bottom: 10px;
 }
@@ -115,8 +115,8 @@ small {
 
 .post-image {
     width: 100%;
-    max-height: 830px;
-    object-fit:initial;
+    max-height: 600px;
+    object-fit: initial;
 
 }
 
@@ -152,12 +152,11 @@ small {
 
 }
 
-.post-actions a,
 .post-actions button {
 
     background: none;
     border: none;
-    padding: 15px;
+    padding: 5px;
 
     color: #ddd;
     font-size: 15px;
@@ -168,7 +167,6 @@ small {
 
 }
 
-.post-actions a:hover,
 .post-actions button:hover {
 
     background: #2a2d39;
@@ -193,64 +191,21 @@ small {
     transform: scale(1.05);
 }
 
-.comentarios-area {
-
-    padding: 18px;
-
-    border-top: 1px solid rgba(255, 255, 255, .08);
-}
-
-
-.comentario-form {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin-bottom: 18px;
-}
-
-
-.comentario-input {
-
-    flex: 1;
-
-    border: none;
-
-    outline: none;
-
-    background: #2b2e38;
-
-    color: white;
-
-    border-radius: 25px;
-
-    padding: 12px 18px;
-}
-
-
 .comentario-btn {
 
     border: none;
-
     background: #6C63FF;
-
     color: white;
 
     padding: 0 18px;
-
     border-radius: 25px;
-
     cursor: pointer;
 }
-
 
 .comentario {
 
     display: flex;
-
     gap: 12px;
-
     margin-top: 15px;
 }
 
@@ -260,12 +215,15 @@ small {
     width: 40px;
     height: 40px;
     min-width: 40px;
+
     border-radius: 50%;
     background: #6C63FF;
     display: flex;
+
     align-items: center;
     justify-content: center;
     font-weight: bold;
+
     color: white;
 }
 
@@ -273,11 +231,9 @@ small {
 .comentario-body {
 
     background: #2b2e38;
-
     border-radius: 14px;
 
     padding: 10px 14px;
-
     flex: 1;
 }
 
@@ -285,7 +241,6 @@ small {
 .comentario-body strong {
 
     display: block;
-
     margin-bottom: 4px;
 }
 
@@ -293,7 +248,6 @@ small {
 .comentario-body p {
 
     margin: 0;
-
     color: #e4e6eb;
 }
 
@@ -301,9 +255,7 @@ small {
 .comentario-body small {
 
     display: block;
-
     margin-top: 6px;
-
     color: #9299a8;
 }
 
@@ -312,23 +264,83 @@ small {
     display: inline-block;
     background: #e8f3ff;
     color: #0a66c2;
+
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 13px;
+
     font-weight: bold;
     margin-bottom: 10px;
 
 }
 
-@media(max-width:1000px)and (min-width:604px) {
+.comentario_form {
+    
+    background: none;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    left: 70%;
+    top: 70%;
+    .comentario-input {
+
+        background: #fff;
+        color: #000;
+
+        height: 70px;
+        outline: none;
+        border-radius: 3px;
+        width: 380px;
+    }
+    .btn-comentario{
+        display: block;
+        background: #6C63FF;
+        cursor: pointer;
+        color: #fff;
+        padding: 8px;
+        border-radius: 3px;
+        margin-top: 5px;
+
+    }
+    .btn-comentario:hover{
+        display: block;
+        background: #fff;
+        cursor: pointer;
+        color: #1d1f27;
+
+
+    }
+}
+
+
+
+
+@media(max-width:1000px) and (min-width:600px) {
     .layout {
-        width: 50%;
-        grid-template-columns: 1fr;
+        width: 100%;
+        grid-template-columns: auto;
         align-items: center;
+        justify-content: center;
     }
 
     .left-sidebar,
     .right-sidebar {
+        display: none;
+    }
+
+
+    .navbar {
+
+        height: 70px;
+        display: flex;
+        justify-content: space-around;
+
+        align-items: center;
+        width: 100%;
+    }
+
+    .search-box {
+
         display: none;
     }
 }

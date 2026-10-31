@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block context %}
+<div class="dashboard-page">
+    <div class="dashboard-title">
+        <div>
+            <span>Dashboard</span>
+
+            <h1>Minhas Publicações</h1>
+            <p>Gere e acompanha as tuas publicações</p>
+        </div>
+        <a href='#' class="primary-btn">+ Nova Publicação</a>
+    </div>
+
+    <div class="posts-list">
+        {% for post in posts %}
+            <article class="dashboard-post-card">
+                {% if post.imagem %}
+                <img src="{{post.imagem.url}}" alt="{{post.titulo}}">
+                {% endif %}
+
+                <div class="dashboard-post-content">
+                    <h2>{{post.titulo}}</h2>
+
+                    <p>{{post.descricao|truncatewords:30}}</p>
+
+                    <div class="dashboard-post-stats">
+                        <span>
+                            👍 {{post.likes.count}}
+                        </span>
+
+                        <span>
+                            💬 {{post.comments.count}}
+                        </span>
+
+                         <span>
+                            ⭐ {{post.favorites.count}}
+                        </span>
+
+                        <span>
+                            🔄 {{post.shares.count}}
+                        </span>
+                    
+                    </div>
+                    
+                    <div class='dashboard-post-actions'>
+                        <a href='#'> ver </a>
+
+                        <a href='#'> Editar </a>
+
+                        <button type='button' class='delete-post-btn'> Eliminar </button>
+                    </div>
+                </div>
+
+            </article>
+            {% empty %}
+            <div class='dashboard-empty'>
+                <span>📝</span>
+                <h2> Ainda não tens publicações </h2>
+                <p> Começa a partilhar as oportunidades, projectos e conhecimentos.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock  %}

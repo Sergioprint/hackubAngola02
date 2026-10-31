@@ -102,6 +102,11 @@ body{
     border-radius:10px;
 }
 
+.project-item img{
+    width:10%;
+    height: 5%;
+}
+
 .skills{
 
     display:flex;

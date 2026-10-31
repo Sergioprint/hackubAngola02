@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackHubAngtech</title>
+
+    <link rel="stylesheet" href="{% static 'css/base1.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nav_.css' %}">
+
+
+</head>
+<header class="cabecalho">
+    {% include 'components/layout/navbar.html' %}
+</header> 
+<main class="dashboard-grid">
+
+    <aside>
+        {% include 'dashboard/dashboard_sidebar.html' %}
+    </aside>
+
+    <section>
+        {% include 'dashboard/dashboard.html' %}
+    </section>
+
+
+</main>

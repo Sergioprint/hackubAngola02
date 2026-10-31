@@ -10,9 +10,11 @@
     {% for project in user.projects.all|slice:3 %}
 
         <div class="project-item">
-            <img src="{project.capa.url}">
             <div>
-
+                <img src="{{project.imagem.url}}">
+            </div>
+            
+            <div>
                 <strong>{{project.titulo}}</strong>
                 <p>{{project.descricao|truncatewords:15}}</p>
 

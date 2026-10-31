@@ -4,7 +4,13 @@ from django.conf import settings
 from django.contrib.auth.models import User
 
 class User(AbstractUser):
-    pass
+    is_programador=models.BooleanField(default=True)
+    is_empresa=models.BooleanField(default=True)
+    is_universidade=models.BooleanField(default=True)
+
+    verified=models.BooleanField(default=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    
 class Skill(models.Model):
     nome=models.CharField(max_length=100, unique=True)
    

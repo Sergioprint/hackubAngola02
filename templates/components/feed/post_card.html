@@ -53,7 +53,7 @@
             📆 Evento
 
             {% else %}
-            📢 Publicação
+            📢 PublicaçãoF
             {% endif%}
 
         </div>
@@ -92,56 +92,39 @@
 
     </div>
     {% endif %}
-    <!-- Estatísticas -->
-
-    <div class="post-stats">
-
-        <span>👍<span id="likes-count-{{post.id}}">{{ post.total_likes }}</span></span>
-
-        <span class="comentario-count">💬 {{ post.total_comentario}}</span>
-
-        <span>🔁 {{ post.total_partilha}}</span>
-
-        <span>⭐ {{ post.total_favorito}}</span>
-
-
-    </div>
-
     <!-- Ações -->
 
     <div class="post-actions">
 
         <button class="action-btn like-btn" data-post-id="{{ post.id }}">
-            👍 Gosto
+            👍
+            <span id="likes-count-{{post.id}}">{{ post.total_likes }}</span>
         </button>
 
-        <button commandFor="meu-modal" command="toggle-modal" class="action-btn comentario-btn" data-post-id="{{post.id}}">
-            💬 
-            <span>Comentar</span>
+        <button popovertarget="modal" class="action-btn comentario-btn" data-post-id="{{post.id}}">
+            💬
+            <span class="comentario-count"> {{ post.total_comentario}}</span>
         </button>
-        
-        <div id="meu-modal" class="comentario_area" >
-            <div>
-                <div class="comentario_form">
 
-                    <textarea class="comentario-input" data-post-id="{{post.id}}"
-                        placeholder="escreva um comentario...">
-                    </textarea>
-                    <button class="comentario-btn" data-post-id="{{post.id}}">
-                        comentar
-                    </button>
 
-                </div>
 
-            </div>
+        <div id="modal" popover class="comentario_form">
+
+            <textarea class="comentario-input" data-post-id="{{post.id}}" placeholder="escreva um comentario...">
+                </textarea>
+            <button class="btn-comentario" data-post-id="{{post.id}}">
+                comentar
+            </button>
+
         </div>
 
+
         <button>
-            🔄 Partilhar
+            🔄 <span> {{ post.total_partilha}}</span>
         </button>
 
         <button>
-            ⭐ Favorito
+            ⭐ <span> {{ post.total_favorito}}</span>
         </button>
         <div class="comentario-list" id="comentario-{post.id}">
             <div>

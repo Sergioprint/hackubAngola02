@@ -1,7 +1,8 @@
 from django.shortcuts import get_object_or_404
-from .models import Profile
+from .models import Profile,Project
 from interacao.models import Comment,Like,Share,Favorite
 from posts.models import Post
+
 
 class ProfileService:
     @staticmethod
@@ -22,16 +23,16 @@ class DashboardService:
         )
         posts=Post.objects.filter(organizacao__user=user).order_by('-created_at')
         total_posts=posts.count()
-        total_comentario=Comment.objects.filter(post_in=posts).cout()
-        total_likes=Like.objects.filter(post_in=posts).count()
-        total_favorito=Favorite.objects.filter(post_in=posts).count()
-        total_partilha=Share.objects.filter(post_in=posts).count()
-
+      
+        total_comentario=Comment.objects.filter(post__in=posts).count()
+        total_project=Like.objects.filter(post__in=posts).count()
+        total_favorito=Favorite.objects.filter(post__in=posts).count()
+        total_partilha=Share.objects.filter(post__in=posts).count()
         context={
             'profile':profile,
-            'posts':posts,
-            'total_like':total_likes,
+            'posts':posts[:5],
             'total_comentario':total_comentario,
+            'total_like':total_project,
             'total_favorito':total_favorito,
             'total_partilha':total_partilha,
             'total_posts':total_posts,

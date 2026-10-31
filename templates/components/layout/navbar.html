@@ -60,7 +60,7 @@
 
         {% if request.user.profile.foto %}
         
-           <a href="{% url "profile" user %} ">
+           <a href="{% url 'dashboard'  %} ">
             <img  src="{{ request.user.profile.foto.url }}" class="nav-avatar" >
         </a> 
         {% else %}

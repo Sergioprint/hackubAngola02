@@ -1,6 +1,7 @@
 body{
-   /* background: #11131a;*/
-   background: #fff;
+ background: #3e455e;
+
+   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 .cabecalho {
 

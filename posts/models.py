@@ -5,18 +5,18 @@ from sources.models import Source
 class Post(models.Model):
     POST_TYPES=[
         ('post', 'Publicação'),
-        ('project', 'Projecto'),
+        ('projecto', 'Projecto'),
         ('job', 'Vaga'),
         ('hackathon', 'Hackathon'),
-        ('event', 'Evento'),
+        ('evento', 'Evento'),
     ]
-    tipo=models.CharField(max_length=20, choices=POST_TYPES, default='post')
+
     
     titulo = models.CharField(max_length=255)
     descricao = models.TextField()
     imagem = models.ImageField(upload_to='posts/', null=True, blank=True)
 
-    categoria = models.CharField(max_length=50, null=True,blank=True)
+    categoria = models.CharField(max_length=10, choices=POST_TYPES, default='post')
     organizacao = models.ForeignKey(Organizacao, on_delete=models.CASCADE,
         related_name='posts',null=True, blank=True)
     source = models.ForeignKey(Source, on_delete=models.SET_NULL,null=True,blank=True, related_name='posts')
