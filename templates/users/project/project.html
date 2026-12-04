@@ -4,29 +4,6 @@
 
 <div class="projects-page">
 
-    <div class="projects-header">
-
-        <div>
-
-            <h1>Projetos</h1>
-
-            <p>
-                Projetos desenvolvidos pela comunidade HackHubAngola.
-            </p>
-
-        </div>
-
-        {% if request.user == profile_user %}
-
-        <a href="#" class="new-project-btn">
-            + Novo projeto
-        </a>
-
-        {% endif %}
-
-    </div>
-
-
     <div class="projects-grid">
 
         {% for project in projects %}

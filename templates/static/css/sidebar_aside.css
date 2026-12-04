@@ -1,0 +1,308 @@
+.left-sidebar {
+
+    position: sticky;
+    top: 85px;
+    align-self: start;
+
+}
+
+
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px 20px;
+}
+
+.avatar-large {
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    margin-top: 40px;
+
+    border: 4px solid #20232d;
+    object-fit: cover;
+}
+
+.profile-info h3 {
+
+    margin-top: 25px;
+    font-size: 15px;
+    padding-left: 10px;
+}
+
+.profile-left {
+    background: var(--background);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--box-shadow);
+
+}
+
+.menu-esquerdo {
+
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 3px;
+}
+
+.titulo-menu {
+    color: #3B82F6;
+    padding: var(--padding-card);
+    font-size: 20px;
+}
+
+.menu-esquerdo a {
+
+    display: block;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 20px;
+
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+
+    i {
+        padding-right: 12px;
+    }
+}
+
+.menu-esquerdo a:hover {
+    padding-left: 35px;
+}
+
+.paginas {
+    
+    .pag {
+        padding: var(--padding-card);
+        color: #fff;
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 12px;
+       
+    }
+
+    .pag img {
+
+        width: 45px;
+        height: 45px;
+
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .pag div {
+
+        flex: 1;
+        color: #fff;
+        font-size: 15px;
+    }
+}
+
+
+/*===================================================================
+========================= right ======================================
+=======================================================================*/
+
+.right-sidebar {
+
+    position: sticky;
+    top: 85px;
+    align-self: start;
+}
+
+.cards {
+
+    background: var(--background);
+    border-radius: var(--border-radius-card);
+    padding: var(--padding-card);
+
+    margin-bottom: 28px;
+    color: white;
+    box-shadow: var(--box-shadow);
+
+}
+
+.cards-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #3B82F6;
+
+    h3 {
+        font-size: 20px;
+    }
+
+    .link-right {
+        font-size: 14px;
+        color: #6C63FF;
+    }
+}
+
+.card-header a {
+
+    color: #6C63FF;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.highlight-item {
+
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.highlight-item:last-child {
+
+    border: none;
+}
+
+.highlight-item h4 {
+
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.highlight-item span {
+
+    color: #b7bfce;
+    font-size: 13px;
+}
+
+.highlight-item:hover {
+    padding-left: 18px;
+
+}
+
+.tech-item {
+
+    margin-bottom: 18px;
+}
+
+.progress {
+
+    height: 8px;
+
+    background: #11131a;
+
+    border-radius: 20px;
+
+    margin-top: 8px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+
+    height: 100%;
+
+    background: linear-gradient(90deg, #6C63FF, #3B82F6);
+
+    border-radius: 20px;
+}
+
+.person {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.person img {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.person div {
+
+    flex: 1;
+}
+
+.person small {
+
+    display: block;
+
+    color: #aeb5c4;
+}
+
+.person button {
+
+    border: none;
+
+    background: #6C63FF;
+
+    color: white;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.person button:hover {
+
+    background: #4f46e5;
+}
+
+.publish-card {
+
+    text-align: center;
+}
+
+.publish-image {
+
+    width: 90px;
+
+    margin-bottom: 15px;
+}
+
+.publish-card button {
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #6C63FF;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.publish-card button:hover {
+
+    background: #4f46e5;
+}

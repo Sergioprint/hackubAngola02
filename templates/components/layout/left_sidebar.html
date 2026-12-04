@@ -1,49 +1,44 @@
 {% load static %}
 
-<section class="profile-card">
+<section class="profile-left">
+    
+    <nav class="menu-esquerdo">
+        <h3 class="titulo-menu">Navegação</h3>
+        <a href="{% url 'project' user %}"><i class="bi bi-code-slash"> <span>Projectos</span></i></a>
+        <a href=""><i class="bi bi-trophy-fill fs-3"> <span>Hackathons</span></i></a>
 
-    <nav class="menu">
+        <a href=""><i class="bi bi-mortarboard"> <span>Estágio</span></i></a>
+        <a href=""><i class="bi bi-briefcase-fill"> <span>Emprego</span></i></a>
 
-        <a href="{% url 'project' user %}">💻 Projetos </a>
-        <a href="">🏆 Hackathons</a>
-
-        <a href="">💼 Estágio</a>
-        <a href="">💼 Emprego</a>
-
-        <a href="#">📅 Eventos</a>
-        <a href="">⭐Comunidade</a>
+        <a href="#"><i class="bi bi-calendar-fill"> <span>Calendario</span></i></a>
+        <a href=""><i class="bi bi-people-fill"> <span>Comunidade</span></i></a>
 
         <a href="">🏢 Organizações</a>
-        <a href="">🚀 Bootcamp</a>
+        <a href=""><i class="bi bi-laptop"> <span>Bootcamp</span></i></a>
 
     </nav>
 
-</section>
+    <div class="paginas">
+        <h3 class="titulo-menu">Páginas e Empresas</h3>
 
-<section class="card skill-card">
+        <div class="pag">
 
-     <h3>📈 Tecnologias em Alta</h3>
+            <img src="{% static 'img/avatar.png' %}">
 
-    <div class="skill">
-
-        <div>
-            React.Js --------- <span>95%</span>
+                <Span>Summit AngolaTI </Span>
         </div>
 
-    <div class="skill">
+        
+        <div class="pag">
 
-        <div>
-            Django --------- <span>90%</span>
-           
+            <img src="{% static 'img/avatar.png' %}">
+
+
+                <Span>Welmi TECH </Span>
+
+          
         </div>
 
-    </div>
-
-    <div class="skill">
-        <div>
-           Python --------- <span>90%</span>
-           
-        </div>
     </div>
 
 </section>

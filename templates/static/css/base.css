@@ -1,7 +1,14 @@
-body{
- background: #3e455e;
+:root{
+    --background: #0f121b;
+    --box-shadow: 0 2px 2px rgba(29, 29, 29, 0.349);
+    --padding-card: 25px;
+     --border-radius-card: 6px;
+}
 
-   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+body{
+ background: #2b2d36;
+
+   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 .cabecalho {
 
@@ -11,7 +18,7 @@ body{
 
     width: 100%;
     height: 70px;
-    background: #11131a;
+    background: var(--background);
 
     border-bottom: 1px solid #2b2d36;
     display: flex;

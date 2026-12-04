@@ -23,15 +23,35 @@
 
             </div>
         </div>
-        <div>
+        <div class="categoria-btn-menu">
             <span class="category">
                 {{post.categoria}}
             </span>
 
-            <button class="menu-btn">
-                ⋮
-            </button>
+            <div class="post-menu">
+                <button type="button" class="menu-btn" onclick="togglePostMenu('{{post.id}}')">
+                    <i class="bi bi-three-dots"></i>
+                </button>
+                <div class="post-menu-dropdown" id="post-menu-{{post.id}}">
+                    {% if request.user == post.organizacao.user %}
+
+                    <a href="{% url 'edit_post' post.id %}">Editar</a>
+
+                    <form action="{% url 'delete_post' post.id %}" method="POST"
+                        onsubmit="return confirm('Tem certeza que deseja eliminar esta publicação?');">{% csrf_token %}
+                        <button type="submit">
+                            Eliminar
+                        </button>
+                    </form>
+                    {% endif %}
+
+                    <a href="{{ post.original_link }}" target="_blank"> ver fonte original</a>
+                </div>
+            </div>
         </div>
+
+
+
 
 
     </header>
@@ -39,24 +59,7 @@
     <!-- Conteúdo -->
     <div class="post-content">
 
-        <div class="post-type">
-            {% if post.tipo == 'hackathon' %}
-            🏆 Hackathon
 
-            {% elif post.tipo == 'job' %}
-            💼 Vaga
-
-            {% elif post.tipo == 'project' %}
-            💻 Projecto
-
-            {% elif post.tipo == 'event' %}
-            📆 Evento
-
-            {% else %}
-            📢 PublicaçãoF
-            {% endif%}
-
-        </div>
 
         <h3>{{ post.titulo }}</h3>
 
@@ -97,13 +100,13 @@
     <div class="post-actions">
 
         <button class="action-btn like-btn" data-post-id="{{ post.id }}">
-            👍
+            <i class="bi bi-hand-thumbs-up"></i>
             <span id="likes-count-{{post.id}}">{{ post.total_likes }}</span>
         </button>
 
         <button popovertarget="modal" class="action-btn comentario-btn" data-post-id="{{post.id}}">
-            💬
-            <span class="comentario-count"> {{ post.total_comentario}}</span>
+            <i class="bi bi-chat-left-dots-fill"> <span class="comentario-count"> {{ post.total_comentario}}</span></i>
+           
         </button>
 
 
@@ -120,11 +123,11 @@
 
 
         <button>
-            🔄 <span> {{ post.total_partilha}}</span>
+            <i class="bi bi-share-fill"><span> {{ post.total_partilha}}</span></i> 
         </button>
 
         <button>
-            ⭐ <span> {{ post.total_favorito}}</span>
+             <i class="bi bi-bookmark"> <span> {{ post.total_favorito}}</span></i>
         </button>
         <div class="comentario-list" id="comentario-{post.id}">
             <div>

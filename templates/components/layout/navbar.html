@@ -1,19 +1,17 @@
 {% load static %}
 
-<nav class="navbar">
+<nav class="menu-navegacao">
 
     <div class="nav-left">
 
         <a href="#">
-            <img src="{% static 'img/hackhub.png' %}" class="logo" alt="HackHubAngola" >
+            <img src="{% static 'img/logo_hackhub.png' %}" class="logo" alt="HackHubAngola">
         </a>
 
         <div class="search-box">
 
-            <span>🔍</span>
-            <input
-                type="text"
-                placeholder="Pesquisar pessoas, projetos, empresas...">
+            <i class="bi bi-search"></i>
+            <input type="search" placeholder="Pesquisar pessoas, projetos, empresas...">
         </div>
 
     </div>
@@ -21,50 +19,52 @@
     <ul class="nav-center">
 
         <li>
-            <a href="{% url "feed" %}">
-                🏠
-                <span>Início</span>
+            <a href="{% url 'feed' %}">
+                <i class="bi bi-house-fill"> <span>Início</span></i>
             </a>
         </li>
 
         <li>
             <a href="#">
-                👥
-                <span>Networking</span>
+                <i class="bi bi-person-fill"> <span>Networking</span></i>
             </a>
         </li>
 
         <li>
             <a href="#">
-                💻
-                <span>Projetos</span>
+                <i class="bi bi-code-slash fs-1">
+                    <span>Projectos</span></i>
+
             </a>
         </li>
 
         <li>
             <a href="#">
-                💬
-                <span>Mensagens</span>
+                <i class="bi bi-chat-left-dots-fill">
+                    <span>Mensagens</span></i>
             </a>
         </li>
+
+
         <li>
             <a href="#">
-                🔔
-               <span>Notificações</span> 
+                <i class="bi bi-bell-fill">
+                    <span>Notificação</span></i>
             </a>
         </li>
+
     </ul>
 
 
     <div class="nav-right">
 
         {% if request.user.profile.foto %}
-        
-           <a href="{% url 'dashboard'  %} ">
-            <img  src="{{ request.user.profile.foto.url }}" class="nav-avatar" >
-        </a> 
+
+        <a href="{% url 'dashboard'  %} ">
+            <img src="{{ request.user.profile.foto.url }}" class="nav-avatar">
+        </a>
         {% else %}
-            <img src="{% static 'img/avatar.png' %}" class="nav-avatar">
+        <img src="{% static 'img/avatar.png' %}" class="nav-avatar">
         {% endif %}
 
     </div>

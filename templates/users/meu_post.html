@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Minhas publicações</h1>
+            <p>Gerencie as publicações da sua organização.</p>
+        </div>
+
+        <a href="{% url 'create_post' %}" class="dashboard-btn">
+            Nova publicação
+        </a>
+    </div>
+
+    <div class="dashboard-posts">
+
+        {% for post in posts %}
+
+            <article class="dashboard-post">
+
+                {% if post.imagem %}
+                    <img
+                        src="{{ post.imagem.url }}"
+                        alt="{{ post.titulo }}"
+                    >
+                {% endif %}
+
+                <div class="dashboard-post-content">
+
+                    <span class="post-category">
+                        {{ post.categoria }}
+                    </span>
+
+                    <h2>{{ post.titulo }}</h2>
+
+                    <p>
+                        {{ post.descricao|truncatechars:180 }}
+                    </p>
+
+                    <small>
+                        {{ post.publicado_em|date:"d/m/Y H:i" }}
+                    </small>
+
+                    <div class="post-management">
+
+                        <a
+                            href="{% url 'edit_post' post.id %}"
+                        >
+                            Editar
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'delete_post' post.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Eliminar
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>Nenhuma publicação</h3>
+                <p>A sua organização ainda não possui publicações.</p>
+
+                <a href="{% url 'create_post' %}">
+                    Criar primeira publicação
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

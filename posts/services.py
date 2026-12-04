@@ -2,6 +2,31 @@ from django.db.models import Prefetch
 from .models import Post
 from django.db.models import Count
 
+from django.db import transaction
+
+
+class PostService:
+
+    @staticmethod
+    @transaction.atomic
+    def create_post(*, form, organizacao):
+        post = form.save(commit=False)
+        post.organizacao = organizacao
+        post.save()
+
+        return post
+
+    @staticmethod
+    @transaction.atomic
+    def update_post(*, post, form):
+        post = form.save()
+        return post
+
+    @staticmethod
+    @transaction.atomic
+    def delete_post(*, post):
+        post.delete()
+
 class PostService:
     @staticmethod
     def get_feed():
